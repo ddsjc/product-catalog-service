@@ -1,0 +1,18 @@
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/marketplace_db
+    username: marketplace_user
+    password: secure_password_123
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        default_schema: marketplace
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    default-schema: marketplace
+    liquibase-schema: liquibase
