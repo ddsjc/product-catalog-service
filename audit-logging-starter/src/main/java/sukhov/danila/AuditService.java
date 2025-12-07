@@ -1,0 +1,20 @@
+package sukhov.danila;
+
+import org.springframework.stereotype.Service;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+
+@Service
+public class AuditService {
+    private static final String LOG_FILE = "audit.log";
+    public void log(String username, String action){
+        try (FileWriter fileWriter = new FileWriter(LOG_FILE, true)) {
+            fileWriter.write(LocalDateTime.now() + " -|- " + username + " -|- " + action + "\n");
+        } catch (IOException e) {
+            System.out.println("Ошибка записи лога");
+        }
+    }
+}
